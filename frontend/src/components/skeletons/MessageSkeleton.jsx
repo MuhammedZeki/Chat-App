@@ -6,20 +6,23 @@ const MessageSkeleton = () => {
       {skeletonMessages.map((_, idx) => (
         <div
           key={idx}
-          className={`chat ${idx % 2 === 0 ? "chat-start" : "chat-end"}`}
+          className={`flex ${idx % 2 === 0 ? "justify-start" : "justify-end"}`}
         >
-          <div className="chat-image avatar">
-            <div className="size-10 rounded-full">
-              <div className="skeleton w-full h-full rounded-full" />
+          <div
+            className={`flex gap-3 max-w-[70%] ${
+              idx % 2 === 0 ? "flex-row" : "flex-row-reverse"
+            }`}
+          >
+            {/* Avatar Skeleton */}
+            <div className="flex-shrink-0">
+              <div className="skeleton w-10 h-10 rounded-full" />
             </div>
-          </div>
 
-          <div className="chat-header mb-1">
-            <div className="skeleton h-4 w-16" />
-          </div>
-
-          <div className="chat-bubble bg-transparent p-0">
-            <div className="skeleton h-16 w-[200px]" />
+            {/* Message Skeleton */}
+            <div className="flex flex-col gap-2">
+              <div className="skeleton h-3 w-16" />
+              <div className="skeleton h-20 w-[200px] rounded-2xl" />
+            </div>
           </div>
         </div>
       ))}

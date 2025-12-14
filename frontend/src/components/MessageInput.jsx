@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useChatStore } from "../store/useChatStore";
 import toast from "react-hot-toast";
-import { useRef } from "react";
 import { Image, Send, X } from "lucide-react";
 
 const MessageInput = () => {
@@ -9,6 +8,7 @@ const MessageInput = () => {
   const [image, setImage] = useState(null);
   const { sendMessage } = useChatStore();
   const fileInputRef = useRef(null);
+
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file.type.startsWith("image/")) {
@@ -26,6 +26,7 @@ const MessageInput = () => {
     setImage(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!text.trim() && !image) return;
@@ -43,33 +44,33 @@ const MessageInput = () => {
       console.error("Failed to send message:", error);
     }
   };
+
   return (
-    <div className="p-4 w-full">
+    <div className="backdrop-blur-xl bg-base-100/50 border-t border-base-content/10 p-4">
       {image && (
-        <div className="mb-3 flex items-center gap-2">
-          <div className="relative">
+        <div className="mb-3">
+          <div className="relative inline-block">
             <img
               src={image}
               alt="Preview"
-              className="w-20 h-20 object-cover rounded-lg border border-zinc-700"
+              className="w-24 h-24 object-cover rounded-xl border-2 border-base-content/10"
             />
             <button
               onClick={removeImage}
-              className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-base-300
-              flex items-center justify-center"
+              className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-error text-error-content flex items-center justify-center hover:scale-110 transition-transform shadow-lg"
               type="button"
             >
-              <X className="size-3" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="flex items-center gap-2">
+      <form onSubmit={handleSubmit} className="flex items-center gap-3">
         <div className="flex-1 flex gap-2">
           <input
             type="text"
-            className="w-full input input-bordered rounded-lg input-sm sm:input-md"
+            className="flex-1 input input-bordered backdrop-blur-sm bg-base-200/50 border-base-content/10 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all"
             placeholder="Type a message..."
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -84,19 +85,23 @@ const MessageInput = () => {
 
           <button
             type="button"
-            className={`hidden sm:flex btn btn-circle
-                     ${image ? "text-emerald-500" : "text-zinc-400"}`}
+            className={`hidden sm:flex btn btn-circle backdrop-blur-sm transition-all duration-300 ${
+              image
+                ? "bg-success/20 text-success border-success/30 hover:bg-success/30"
+                : "bg-base-200/50 border-base-content/10 hover:bg-base-200"
+            }`}
             onClick={() => fileInputRef.current?.click()}
           >
             <Image size={20} />
           </button>
         </div>
+
         <button
           type="submit"
-          className="btn btn-sm btn-circle"
+          className="btn btn-circle btn-primary shadow-lg hover:shadow-xl transform hover:scale-110 transition-all disabled:opacity-50 disabled:scale-100"
           disabled={!text.trim() && !image}
         >
-          <Send size={22} />
+          <Send size={20} />
         </button>
       </form>
     </div>
